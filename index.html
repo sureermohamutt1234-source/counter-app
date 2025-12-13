@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emoji Counter</title>
+
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f3f4f6;
+    font-family:Arial, Helvetica, sans-serif;
+  }
+
+  .box{
+    background:rgb(179, 172, 236);
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    width:90%;
+    max-width:400px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .emoji{
+    font-size:50px;
+    height:60px;
+  }
+
+  .number{
+    font-size:48px;
+    margin:15px 0;
+    font-weight:bold;
+  }
+
+  .buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    color:white;
+  }
+
+  .inc{background:#22c55e;}
+  .dec{background:#2563eb;}
+  .reset{background:#ef4444;}
+
+  button:active{
+    transform:scale(0.95);
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="emoji" id="emoji"></div>
+  <div class="number" id="count">0</div>
+
+  <div class="buttons">
+    <button class="inc" onclick="increment()">Increment</button>
+    <button class="dec" onclick="decrement()">Decrement</button>
+    <button class="reset" onclick="reset()">Reset</button>
+  </div>
+</div>
+
+<script>
+  let count = 0;
+
+  const countEl = document.getElementById("count");
+  const emojiEl = document.getElementById("emoji");
+
+  function updateEmoji() {
+    emojiEl.textContent = "";
+
+    if (count === 10) emojiEl.textContent = "👏";
+    else if (count === 20) emojiEl.textContent = "🔥";
+    else if (count === 30) emojiEl.textContent = "💪";
+    else if (count === 40) emojiEl.textContent = "🌟";
+    else if (count === 50) emojiEl.textContent = "🏆";
+    else if (count === 100) emojiEl.textContent = "🚀";
+  }
+
+  function increment(){
+    count++;
+    countEl.textContent = count;
+    updateEmoji();
+  }
+
+  function decrement(){
+    if(count > 0){
+      count--;
+      countEl.textContent = count;
+      updateEmoji();
+    }
+  }
+
+  function reset(){
+    count = 0;
+    countEl.textContent = count;
+    emojiEl.textContent = "";
+  }
+</script>
+
+</body>
+</html>
